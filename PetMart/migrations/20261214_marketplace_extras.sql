@@ -1,0 +1,20 @@
+USE petmart_palembang;
+INSERT IGNORE INTO roles(name) VALUES ('super_admin'),('admin'),('seller'),('customer');
+CREATE TABLE IF NOT EXISTS complaints (
+ id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY, reporter_id BIGINT UNSIGNED NOT NULL, order_id BIGINT UNSIGNED NULL,
+ subject VARCHAR(180) NOT NULL, body TEXT NOT NULL,
+ status ENUM('open','in_review','resolved','rejected') NOT NULL DEFAULT 'open', admin_note TEXT NULL,
+ created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+ updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+ FOREIGN KEY(reporter_id) REFERENCES users(id), FOREIGN KEY(order_id) REFERENCES orders(id),
+ INDEX complaint_status_date(status,created_at)
+);
+CREATE TABLE IF NOT EXISTS banners (
+ id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY, title VARCHAR(180) NOT NULL, image_url VARCHAR(500) NOT NULL,
+ target_url VARCHAR(500) NULL, starts_at DATETIME NULL, ends_at DATETIME NULL,
+ active TINYINT(1) NOT NULL DEFAULT 1, sort_order SMALLINT UNSIGNED NOT NULL DEFAULT 0
+);
+CREATE TABLE IF NOT EXISTS settings (
+ setting_key VARCHAR(100) PRIMARY KEY, setting_value TEXT NULL,
+ updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+);
